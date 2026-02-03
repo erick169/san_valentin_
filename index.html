@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>San Valentín 💖</title>
+
+    <!-- Fuente bonita -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6eb;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #d6336c;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: none;
+        }
+
+        #btnSi {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #btnNo {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+        }
+
+        #mensaje {
+            margin-top: 20px;
+            font-size: 22px;
+            color: #d6336c;
+            font-weight: bold;
+        }
+
+        .amor-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        img {
+            display: none;
+            width: 300px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .texto-amor {
+            display: none;
+            font-family: 'Pacifico', cursive;
+            font-size: 42px;
+            color: #ff4d6d;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ❤️ Corazones */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 24px;
+            color: red;
+            animation: floatUp 5s linear forwards;
+            opacity: 0.8;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>¿Quieres ser mi San Valentín? 💘</h1>
+
+    <button id="btnSi" onclick="aceptar()">Sí 🥰</button>
+    <button id="btnNo" onmouseover="moverBoton()">No 😢</button>
+
+    <p id="mensaje"></p>
+
+    <div class="amor-container">
+        <img id="imagen" src="Images/I_love_you.jpeg" alt="Te amo">
+        <span class="texto-amor">Te Amoooooo 💖</span>
+    </div>
+
+    <script>
+        let corazonesActivos = false;
+
+        function aceptar() {
+            document.getElementById("mensaje").innerHTML =
+                "¡Sabía que dirías que sí! 💘";
+
+            document.getElementById("imagen").style.display = "block";
+            document.querySelector(".texto-amor").style.display = "block";
+
+            // Ocultar botón "No"
+            document.getElementById("btnNo").style.display = "none";
+
+            // Iniciar corazones solo una vez
+            if (!corazonesActivos) {
+                corazonesActivos = true;
+                iniciarCorazones();
+            }
+        }
+
+        function moverBoton() {
+            const boton = document.getElementById("btnNo");
+            const x = Math.random() * (window.innerWidth - boton.offsetWidth);
+            const y = Math.random() * (window.innerHeight - boton.offsetHeight);
+            boton.style.left = x + "px";
+            boton.style.top = y + "px";
+        }
+
+        function iniciarCorazones() {
+            setInterval(() => {
+                const heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.innerHTML = "❤️";
+
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = (20 + Math.random() * 20) + "px";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
